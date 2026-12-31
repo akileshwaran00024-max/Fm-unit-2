@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Fluid Mech U2</string>
+    <string name="course_code">CE25C12</string>
+    <string name="course_title">Fluid Mechanics &amp; Machinery</string>
+    <string name="unit_subtitle">Unit 2: Fluid Kinematics &amp; Dynamics</string>
+    <string name="action_print_pdf">Print / PDF</string>
+    <string name="action_view_html">HTML View</string>
+    <string name="action_back">Back</string>
+</resources>

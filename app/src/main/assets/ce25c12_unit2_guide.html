@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CE25C12 Unit 2: Fluid Kinematics &amp; Dynamics — Study Guide</title>
+<style>
+:root{--navy:#0F2942;--accent:#0284C7;--slate:#334155;--muted:#64748B;--border:#E2E8F0;--surface:#F8FAFC;--bg:#FFFFFF;--green:#065F46;--greenbg:#D1FAE5;--amber:#92400E;--amberbg:#FEF3C7;--purple:#5B21B6;--purplebg:#EDE9FE;--red:#DC2626;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#1E293B;line-height:1.55;font-size:14px;}
+header{background:var(--navy);color:#fff;padding:18px 20px;border-bottom:4px solid var(--accent);}
+.head-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+header .eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7DD3FC;font-weight:700;}
+header h1{font-family:Georgia,serif;font-size:22px;margin-top:2px;}
+header p{font-size:13px;color:#CBD5E1;}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:13px;}
+.btn:hover{background:#0369A1;}
+nav{background:#F1F5F9;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;gap:4px;padding:6px 12px;}
+.tab-btn{background:transparent;border:none;padding:8px 12px;border-radius:6px;font-size:13px;font-weight:600;color:var(--slate);cursor:pointer;white-space:nowrap;}
+.tab-btn.active{background:var(--navy);color:#fff;}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px;}
+section.panel{display:none;}
+section.panel.active{display:block;}
+h2{font-family:Georgia,serif;color:var(--navy);font-size:20px;margin:6px 0 4px;border-bottom:2px solid var(--navy);padding-bottom:6px;}
+h3{color:var(--navy);font-size:15px;margin:14px 0 6px;}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:14px;}
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px;break-inside:avoid;page-break-inside:avoid;}
+.badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:0.4px;}
+.b-high{background:var(--amberbg);color:var(--amber);}
+.b-deriv{background:var(--purplebg);color:var(--purple);}
+.b-num{background:var(--greenbg);color:var(--green);}
+.eq{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;background:#E8F0F8;border:1px solid #BFDBFE;border-radius:6px;padding:8px 10px;color:var(--navy);font-size:12.5px;margin:6px 0;white-space:pre-wrap;}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px;}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 9px;}
+td{border:1px solid var(--border);padding:7px 9px;vertical-align:top;}
+tr:nth-child(even) td{background:var(--surface);}
+.table-wrap{overflow-x:auto;}
+ul{padding-left:18px;margin:6px 0;}
+li{margin:3px 0;}
+svg.diag{width:100%;height:auto;background:var(--surface);border:1px solid var(--border);border-radius:8px;display:block;margin:8px 0;break-inside:avoid;}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.field input{width:100%;padding:7px 9px;border:1px solid #CBD5E1;border-radius:6px;font-family:monospace;font-size:13px;}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px;}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px;}
+.metric.hl{background:var(--navy);color:#fff;border-color:var(--navy);}
+.metric .ml{font-size:10.5px;opacity:0.75;}
+.metric .mv{font-family:monospace;font-size:15px;font-weight:700;}
+.bar-track{height:20px;background:#E2E8F0;border-radius:6px;overflow:hidden;margin:4px 0 8px;}
+.bar-fill{height:100%;transition:width 0.15s;}
+canvas#vSim{width:100%;max-width:900px;height:210px;background:var(--surface);border:1px solid var(--border);border-radius:8px;display:block;margin:8px 0;}
+.mcq-opt{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin:4px 0;cursor:pointer;font-size:13px;}
+.mcq-opt.right{background:var(--greenbg);border-color:var(--green);color:var(--green);font-weight:600;}
+.mcq-opt.wrong{background:var(--amberbg);border-color:var(--red);color:var(--amber);}
+.mcq-exp{display:none;background:#ECFDF5;border-left:3px solid var(--green);padding:8px 10px;margin-top:6px;font-size:12.5px;}
+.mcq-exp.show{display:block;}
+.ans{background:var(--greenbg);color:var(--green);padding:7px 10px;border-radius:6px;font-family:monospace;font-weight:700;font-size:12.5px;margin-top:6px;}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin:6px 0;}
+.step b{color:var(--navy);display:block;font-size:12.5px;}
+.step pre{font-family:monospace;font-size:12px;white-space:pre-wrap;margin-top:2px;color:var(--slate);}
+@media print{
+  @page{size:A4;margin:12mm;}
+  nav,.no-print,.sim-controls{display:none!important;}
+  section.panel{display:block!important;margin-bottom:18px;}
+  header{background:#fff!important;color:#0F2942!important;border-bottom:2px solid #0F2942;padding:8px 0;}
+  header .eyebrow,header p{color:#334155!important;}
+  body{font-size:11px;line-height:1.4;}
+  main{padding:8px 0;max-width:none;}
+  .card,svg.diag,table{break-inside:avoid;page-break-inside:avoid;}
+  .mcq-exp{display:block!important;}
+  .page-break{page-break-before:always;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div>
+      <div class="eyebrow">CE25C12 &bull; Fluid Mechanics and Machinery</div>
+      <h1>Unit 2: Fluid Kinematics and Dynamics</h1>
+      <p>Interactive Study Guide, Flow Simulator, Calculators &amp; Printable A4 Cheat Sheet</p>
+    </div>
+    <button class="btn no-print" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</header>
+
+<nav class="no-print">
+  <div class="nav-inner" id="tabs">
+    <button class="tab-btn active" data-tab="cheatsheet">1. Formula Sheet</button>
+    <button class="tab-btn" data-tab="concepts">2. Concepts &amp; Tables</button>
+    <button class="tab-btn" data-tab="diagrams">3. SVG Diagrams</button>
+    <button class="tab-btn" data-tab="simulator">4. Flow Simulator</button>
+    <button class="tab-btn" data-tab="derivations">5. Derivations &amp; Numericals</button>
+    <button class="tab-btn" data-tab="calculators">6. Calculators</button>
+    <button class="tab-btn" data-tab="practical">7. Practical &amp; Apps</button>
+    <button class="tab-btn" data-tab="exambank">8. Exam Bank</button>
+  </div>
+</nav>
+
+<main>
+<!-- 1. ONE-PAGE FORMULA CHEAT SHEET -->
+<section id="cheatsheet" class="panel active">
+  <h2>1. One-Page Formula Cheat Sheet</h2>
+  <p class="subtitle">Essential Unit 2 equations, definitions of symbols, and SI units for last-minute revision.</p>
+  <div class="card table-wrap">
+    <table>
+      <thead><tr><th>Formula Name</th><th>Equation</th><th>Symbols &amp; Notes</th><th>SI Unit</th></tr></thead>
+      <tbody>
+        <tr><td>3D Continuity (Incomp.)</td><td><code>&part;u/&part;x + &part;v/&part;y + &part;w/&part;z = 0</code></td><td>u, v, w = velocity components</td><td>s<sup>&minus;1</sup></td></tr>
+        <tr><td>3D Continuity (General)</td><td><code>&part;&rho;/&part;t + &nabla;&middot;(&rho;V) = 0</code></td><td>&rho; = density, t = time</td><td>kg/(m<sup>3</sup>&middot;s)</td></tr>
+        <tr><td>1D Continuity</td><td><code>Q = A<sub>1</sub>V<sub>1</sub> = A<sub>2</sub>V<sub>2</sub></code></td><td>A = area, V = mean speed</td><td>m<sup>3</sup>/s</td></tr>
+        <tr><td>Total Acceleration (x)</td><td><code>a<sub>x</sub> = u(&part;u/&part;x)+v(&part;u/&part;y)+w(&part;u/&part;z)+&part;u/&part;t</code></td><td>Convective + Local (&part;u/&part;t)</td><td>m/s<sup>2</sup></td></tr>
+        <tr><td>Streamline Eq.</td><td><code>dx/u = dy/v = dz/w</code></td><td>Tangent to velocity vector</td><td>s</td></tr>
+        <tr><td>Velocity Potential (&phi;)</td><td><code>u=&minus;&part;&phi;/&part;x, v=&minus;&part;&phi;/&part;y; &nabla;&sup2;&phi;=0</code></td><td>Exists only if irrotational</td><td>m<sup>2</sup>/s</td></tr>
+        <tr><td>Stream Function (&psi;)</td><td><code>u=&minus;&part;&psi;/&part;y, v=&part;&psi;/&part;x; q=|&psi;<sub>2</sub>&minus;&psi;<sub>1</sub>|</code></td><td>Valid for any 2D incomp. flow</td><td>m<sup>2</sup>/s</td></tr>
+        <tr><td>Cauchy-Riemann</td><td><code>&part;&phi;/&part;x = &part;&psi;/&part;y, &part;&phi;/&part;y = &minus;&part;&psi;/&part;x</code></td><td>Orthogonal intersection (90&deg;)</td><td>m/s</td></tr>
+        <tr><td>Euler's Equation</td><td><code>dp/&rho; + V dV + g dz = 0</code></td><td>Steady, ideal, along streamline</td><td>J/kg</td></tr>
+        <tr><td>Bernoulli's Equation</td><td><code>p/(&rho;g) + V&sup2;/(2g) + z = Const</code></td><td>Pressure + Velocity + Datum head</td><td>m</td></tr>
+        <tr><td>Modified Bernoulli</td><td><code>p<sub>1</sub>/&gamma;+V<sub>1</sub>&sup2;/2g+z<sub>1</sub> = p<sub>2</sub>/&gamma;+V<sub>2</sub>&sup2;/2g+z<sub>2</sub>+h<sub>L</sub></code></td><td>&gamma;=&rho;g, h<sub>L</sub>=head loss</td><td>m</td></tr>
+        <tr><td>Venturimeter (Q<sub>act</sub>)</td><td><code>C<sub>d</sub>&middot;[a<sub>1</sub>a<sub>2</sub>/&radic;(a<sub>1</sub>&sup2;&minus;a<sub>2</sub>&sup2;)]&middot;&radic;(2gh)</code></td><td>C<sub>d</sub> &approx; 0.96&ndash;0.98</td><td>m<sup>3</sup>/s</td></tr>
+        <tr><td>Differential Head (h)</td><td><code>x(S<sub>m</sub>/S &minus; 1) | x(1 &minus; S<sub>m</sub>/S)</code></td><td>Heavier | Lighter manometer</td><td>m</td></tr>
+        <tr><td>Orifice Meter (Q<sub>act</sub>)</td><td><code>C<sub>d</sub>&middot;[a<sub>0</sub>a<sub>1</sub>/&radic;(a<sub>1</sub>&sup2;&minus;a<sub>0</sub>&sup2;)]&middot;&radic;(2gh)</code></td><td>C<sub>d</sub> &approx; 0.60&ndash;0.65 (vena contracta)</td><td>m<sup>3</sup>/s</td></tr>
+        <tr><td>Pitot Tube Velocity</td><td><code>V = C<sub>v</sub>&middot;&radic;(2gh)</code></td><td>Local point velocity (C<sub>v</sub>&approx;0.98)</td><td>m/s</td></tr>
+        <tr><td>Linear Momentum</td><td><code>&sum;F = &rho;Q(V<sub>2</sub> &minus; V<sub>1</sub>)</code></td><td>Net force on CV fluid</td><td>N</td></tr>
+        <tr><td>Pipe Bend Forces (on bend)</td><td><code>F<sub>x</sub>=&rho;Q(V<sub>1</sub>&minus;V<sub>2</sub>cos&theta;)+p<sub>1</sub>A<sub>1</sub>&minus;p<sub>2</sub>A<sub>2</sub>cos&theta;<br>F<sub>y</sub>=&minus;(&rho;QV<sub>2</sub>+p<sub>2</sub>A<sub>2</sub>)sin&theta;</code></td><td>F<sub>R</sub>=&radic;(F<sub>x</sub>&sup2;+F<sub>y</sub>&sup2;)<br>&alpha;=tan<sup>&minus;1</sup>(|F<sub>y</sub>|/|F<sub>x</sub>|)</td><td>N, deg</td></tr>
+        <tr><td>Reynolds Transport Thm</td><td><code>(dB/dt)<sub>sys</sub> = &part;/&part;t &int;<sub>cv</sub>&rho;b d&forall; + &int;<sub>cs</sub>&rho;b(V&middot;n&#770;)dA</code></td><td>Links System to Control Volume</td><td>B/s</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 2. CONCEPT NOTES & COMPARISON TABLES -->
+<section id="concepts" class="panel">
+  <h2>2. Concept Notes &amp; Comparison Tables</h2>
+  <p class="subtitle">Concise, exam-prioritized notes covering all 11 syllabus topics plus side-by-side comparison matrices.</p>
+  <div class="card">
+    <span class="badge b-high">HIGH PRIORITY</span>
+    <h3>1. Classification of Fluid Flows</h3>
+    <ul>
+      <li><b>Steady vs. Unsteady:</b> Properties constant with time (&part;V/&part;t = 0) vs. changing with time (&part;V/&part;t &ne; 0).</li>
+      <li><b>Uniform vs. Non-Uniform:</b> Velocity constant across space at an instant (&part;V/&part;s = 0) vs. varying with space (tapered pipes, nozzles).</li>
+      <li><b>Laminar vs. Turbulent:</b> Re &lt; 2000 smooth parallel layers vs. Re &gt; 4000 chaotic mixing eddies (Transition: 2000&ndash;4000 in pipes).</li>
+      <li><b>Rotational vs. Irrotational:</b> Particles spin about mass center (&omega; &ne; 0) vs. zero spin (&omega; = 0, &nabla;&times;V = 0).</li>
+      <li><b>Compressible vs. Incompressible:</b> &rho; varies appreciably (Mach &gt; 0.3) vs. &rho; &approx; constant (liquids).</li>
+      <li><b>1D / 2D / 3D Flows:</b> Velocity varies in 1, 2, or 3 Cartesian directions.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="badge b-num">NUMERICAL</span>
+    <h3>4. Velocity &amp; Acceleration Fields &amp; 5. Flow Lines, &psi;, &phi;, Flow Nets</h3>
+    <ul>
+      <li><b>Local acceleration (&part;V/&part;t):</b> Present in unsteady flow. <b>Convective acceleration (V&middot;&nabla;)V:</b> Present in non-uniform flow even if steady.</li>
+      <li><b>Stream function (&psi;):</b> Exists for any 2D incompressible flow; constant along streamlines; |&psi;<sub>2</sub>&minus;&psi;<sub>1</sub>| = discharge per unit depth.</li>
+      <li><b>Velocity potential (&phi;):</b> Exists only for irrotational flow; satisfies Laplace eq. &nabla;&sup2;&phi; = 0.</li>
+      <li><b>Flow Nets:</b> Orthogonal curvilinear squares formed by &psi;=C and &phi;=C intersecting at 90&deg;. Closer spacing = higher velocity &amp; lower pressure. Used for dam seepage &amp; duct/aerofoil design.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="badge b-deriv">DERIVATION</span>
+    <h3>7. Euler's &amp; Bernoulli's Assumptions &amp; Limitations</h3>
+    <ul>
+      <li><b>Assumptions:</b> Ideal (inviscid, &mu;=0), steady, incompressible (&rho;=const), irrotational/along single streamline, only pressure &amp; gravity act.</li>
+      <li><b>Limitations:</b> Ignores friction, turbulence, shaft work (pumps/turbines), heat transfer, and compressibility. Modified form adds head loss h<sub>L</sub>.</li>
+    </ul>
+  </div>
+  <h3>Side-by-Side Comparison Tables</h3>
+  <div class="card table-wrap">
+    <b>A. Lagrangian vs. Eulerian Approach</b>
+    <table><thead><tr><th>Feature</th><th>Lagrangian</th><th>Eulerian</th></tr></thead>
+    <tbody>
+      <tr><td>Focus</td><td>Tracks individual fluid particle over time</td><td>Observes fixed spatial point (x, y, z)</td></tr>
+      <tr><td>Coordinates</td><td>Initial pos. (x<sub>0</sub>, y<sub>0</sub>, z<sub>0</sub>) &amp; t</td><td>Space coords (x, y, z) &amp; t</td></tr>
+      <tr><td>Application</td><td>Solid mechanics, particle tracking</td><td>Pipe flow, aerodynamics, CFD</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card table-wrap">
+    <b>B. System vs. Control Volume</b>
+    <table><thead><tr><th>Property</th><th>System (Closed)</th><th>Control Volume (Open)</th></tr></thead>
+    <tbody>
+      <tr><td>Mass transfer</td><td>Zero mass crosses boundary</td><td>Mass enters &amp; exits through CS</td></tr>
+      <tr><td>Boundary</td><td>Moves &amp; deforms with fluid</td><td>Fixed/moving geometric region</td></tr>
+      <tr><td>Examples</td><td>Piston-cylinder gas compression</td><td>Nozzles, pumps, turbines, pipe bends</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card table-wrap">
+    <b>C. Streamline vs. Pathline vs. Streakline</b>
+    <table><thead><tr><th>Aspect</th><th>Streamline</th><th>Pathline</th><th>Streakline</th></tr></thead>
+    <tbody>
+      <tr><td>Definition</td><td>Instantaneous curve tangent to V</td><td>Actual path of 1 particle over time</td><td>Locus of particles passing fixed point</td></tr>
+      <tr><td>Steady Flow</td><td colspan="3">All three curves are strictly identical.</td></tr>
+      <tr><td>Unsteady Flow</td><td>Changes every instant</td><td>Fixed time history</td><td>Instantaneous dye/smoke curve differs</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card table-wrap">
+    <b>D. Venturimeter vs. Orifice Meter vs. Pitot Tube</b>
+    <table><thead><tr><th>Parameter</th><th>Venturimeter</th><th>Orifice Meter</th><th>Pitot Tube</th></tr></thead>
+    <tbody>
+      <tr><td>Measures</td><td>Pipe Discharge (Q)</td><td>Pipe Discharge (Q)</td><td>Local Point Velocity (V)</td></tr>
+      <tr><td>C<sub>d</sub> / C<sub>v</sub></td><td>C<sub>d</sub> = 0.96 &ndash; 0.98</td><td>C<sub>d</sub> = 0.60 &ndash; 0.65</td><td>C<sub>v</sub> = 0.97 &ndash; 0.99</td></tr>
+      <tr><td>Head Loss</td><td>Very low (~10%)</td><td>High (40&ndash;60%)</td><td>Negligible</td></tr>
+      <tr><td>Cost &amp; Size</td><td>Expensive, bulky</td><td>Compact, economical</td><td>Simple L-shaped probe</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<!-- 3. LABELED INLINE SVG DIAGRAMS -->
+<section id="diagrams" class="panel">
+  <h2>3. Labeled Inline SVG Engineering Diagrams</h2>
+  <p class="subtitle">Crisp offline vector schematics ready for A4 printing and exam reproduction.</p>
+
+  <div class="card">
+    <h3>(a) Fluid Element along a Streamline (Euler's Equation)</h3>
+    <svg class="diag" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="190" x2="680" y2="190" stroke="#64748B" stroke-dasharray="6,4" stroke-width="1.5"/>
+      <text x="60" y="207" font-size="11" fill="#64748B">Datum (z = 0)</text>
+      <path d="M 60 150 C 230 115, 450 75, 660 40" fill="none" stroke="#0284C7" stroke-dasharray="8,5" stroke-width="2" opacity="0.6"/>
+      <g transform="translate(360,105) rotate(-18)">
+        <rect x="-78" y="-26" width="156" height="52" fill="#E0F2FE" stroke="#0F2942" stroke-width="2.5"/>
+        <line x1="-130" y1="0" x2="-82" y2="0" stroke="#0F2942" stroke-width="2.5"/>
+        <polygon points="-78,0 -90,-6 -90,6" fill="#0F2942"/>
+        <text x="-112" y="-12" font-size="12" font-weight="bold" fill="#0F2942" text-anchor="middle">p&middot;dA</text>
+        <line x1="130" y1="0" x2="82" y2="0" stroke="#DC2626" stroke-width="2.5"/>
+        <polygon points="78,0 90,-6 90,6" fill="#DC2626"/>
+        <text x="128" y="-12" font-size="11" font-weight="bold" fill="#DC2626" text-anchor="middle">(p+&part;p/&part;s&middot;ds)dA</text>
+        <text x="0" y="-34" font-size="12" font-weight="bold" fill="#0F2942" text-anchor="middle">ds (Area dA)</text>
+      </g>
+      <line x1="360" y1="105" x2="360" y2="178" stroke="#DC2626" stroke-width="2.5"/>
+      <polygon points="360,182 354,170 366,170" fill="#DC2626"/>
+      <text x="415" y="176" font-size="11" font-weight="bold" fill="#DC2626">W = &rho;g&middot;dA&middot;ds</text>
+      <text x="640" y="32" font-size="11" font-weight="bold" fill="#0284C7" text-anchor="end">Streamline (s) &rarr;</text>
+      <text x="422" y="100" font-size="12" font-weight="bold" fill="#0F2942">&theta;</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3>(b) Horizontal Venturimeter with U-Tube Mercury Manometer</h3>
+    <svg class="diag" viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="50,46 150,46 250,68 320,68 545,46 670,46 670,126 545,126 320,104 250,104 150,126 50,126" fill="#E0F2FE" stroke="#0F2942" stroke-width="2.5"/>
+      <line x1="40" y1="86" x2="680" y2="86" stroke="#0F2942" stroke-dasharray="8,5" stroke-width="1.2" opacity="0.5"/>
+      <rect x="122" y="126" width="14" height="58" fill="#E0F2FE" stroke="#0F2942" stroke-width="2"/>
+      <rect x="278" y="104" width="14" height="32" fill="#E0F2FE" stroke="#0F2942" stroke-width="2"/>
+      <path d="M 122 184 L 122 224 L 292 224 L 292 136 L 278 136 L 278 210 L 136 210 L 136 184 Z" fill="#475569" stroke="#0F2942" stroke-width="2"/>
+      <line x1="305" y1="136" x2="305" y2="184" stroke="#DC2626" stroke-width="2"/>
+      <text x="315" y="164" font-size="13" font-weight="bold" fill="#DC2626">x (Hg)</text>
+      <text x="100" y="36" font-size="11" font-weight="bold" fill="#0F2942" text-anchor="middle">Sec (1) d&#8321;</text>
+      <text x="200" y="32" font-size="10.5" fill="#0284C7" text-anchor="middle">Convergent (20&deg;&ndash;22&deg;)</text>
+      <text x="285" y="58" font-size="11" font-weight="bold" fill="#059669" text-anchor="middle">Throat (2)</text>
+      <text x="435" y="36" font-size="11" font-weight="bold" fill="#0F2942" text-anchor="middle">Divergent Cone (5&deg;&ndash;7&deg;)</text>
+      <text x="615" y="36" font-size="11" font-weight="bold" fill="#0284C7" text-anchor="middle">Flow &rarr;</text>
+      <text x="480" y="205" font-size="12" font-weight="bold" fill="#0F2942" text-anchor="middle">Mercury (S&#8344; = 13.6) &nbsp;|&nbsp; h = x(S&#8344;/S &minus; 1)</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3>(c) Orifice Meter (Vena Contracta) &amp; Pitot Tube (Stagnation Point)</h3>
+    <svg class="diag" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- Orifice Meter -->
+      <rect x="30" y="70" width="300" height="100" fill="#E0F2FE" stroke="#0F2942" stroke-width="2.5"/>
+      <rect x="150" y="70" width="10" height="32" fill="#0F2942"/>
+      <rect x="150" y="138" width="10" height="32" fill="#0F2942"/>
+      <path d="M 40 90 C 120 92, 160 104, 215 108 C 255 106, 290 92, 325 88" fill="none" stroke="#0284C7" stroke-width="2"/>
+      <path d="M 40 150 C 120 148, 160 136, 215 132 C 255 134, 290 148, 325 152" fill="none" stroke="#0284C7" stroke-width="2"/>
+      <line x1="215" y1="70" x2="215" y2="170" stroke="#DC2626" stroke-dasharray="5,4" stroke-width="2"/>
+      <text x="180" y="34" font-size="12" font-weight="bold" fill="#0F2942" text-anchor="middle">ORIFICE METER</text>
+      <text x="215" y="60" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">Vena Contracta</text>
+      <text x="155" y="192" font-size="11" font-weight="bold" fill="#0F2942" text-anchor="middle">Sharp Plate (d&#8320;)</text>
+      <!-- Divider -->
+      <line x1="360" y1="20" x2="360" y2="205" stroke="#E2E8F0" stroke-width="2"/>
+      <!-- Pitot Tube -->
+      <rect x="390" y="70" width="300" height="100" fill="#E0F2FE" stroke="#0F2942" stroke-width="2.5"/>
+      <rect x="455" y="42" width="14" height="28" fill="#E0F2FE" stroke="#0F2942" stroke-width="2"/>
+      <path d="M 520 112 L 580 112 L 580 22 L 594 22 L 594 126 L 520 126 Z" fill="#E0F2FE" stroke="#0F2942" stroke-width="2"/>
+      <circle cx="519" cy="119" r="5" fill="#DC2626"/>
+      <line x1="472" y1="42" x2="574" y2="42" stroke="#DC2626" stroke-dasharray="4,4"/>
+      <line x1="560" y1="22" x2="560" y2="42" stroke="#DC2626" stroke-width="2"/>
+      <text x="540" y="15" font-size="12" font-weight="bold" fill="#0F2942" text-anchor="middle">PITOT TUBE</text>
+      <text x="520" y="36" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">h = V&sup2;/2g</text>
+      <text x="515" y="148" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">S (V=0)</text>
+      <text x="462" y="192" font-size="10.5" fill="#0F2942" text-anchor="middle">Static</text>
+      <text x="590" y="192" font-size="10.5" fill="#0F2942" text-anchor="middle">Stagnation</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3>(d) Force Diagram on a Reducing Pipe Bend (&theta; = 45&deg;)</h3>
+    <svg class="diag" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 110 140 L 295 140 Q 370 140 430 85 L 495 28 L 528 62 L 470 120 Q 405 198 295 198 L 110 198 Z" fill="#E0F2FE" stroke="#0F2942" stroke-width="2.5"/>
+      <line x1="25" y1="169" x2="104" y2="169" stroke="#0F2942" stroke-width="3"/>
+      <polygon points="108,169 96,163 96,175" fill="#0F2942"/>
+      <text x="64" y="154" font-size="12" font-weight="bold" fill="#0F2942" text-anchor="middle">p&#8321;A&#8321;, V&#8321;</text>
+      <line x1="572" y1="14" x2="518" y2="44" stroke="#DC2626" stroke-width="2.5"/>
+      <text x="615" y="28" font-size="11.5" font-weight="bold" fill="#DC2626" text-anchor="middle">p&#8322;A&#8322; (in)</text>
+      <text x="605" y="54" font-size="11.5" font-weight="bold" fill="#059669" text-anchor="middle">V&#8322; (out)</text>
+      <!-- Resultant components on bend -->
+      <line x1="415" y1="168" x2="555" y2="168" stroke="#0F2942" stroke-width="2.5"/>
+      <polygon points="560,168 548,162 548,174" fill="#0F2942"/>
+      <text x="580" y="172" font-size="12" font-weight="bold" fill="#0F2942">F&#8339;</text>
+      <line x1="415" y1="168" x2="415" y2="218" stroke="#0284C7" stroke-width="2.5"/>
+      <text x="394" y="216" font-size="12" font-weight="bold" fill="#0284C7">F&#7527;</text>
+      <line x1="415" y1="168" x2="552" y2="216" stroke="#DC2626" stroke-width="3"/>
+      <text x="610" y="220" font-size="12" font-weight="bold" fill="#DC2626" text-anchor="middle">F&#7523; (on bend)</text>
+      <text x="455" y="148" font-size="11.5" font-weight="bold" fill="#0F2942">&theta; = 45&deg;</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3>(e) Orthogonal Flow Net Grid (&phi; = C &amp; &psi; = C)</h3>
+    <svg class="diag" viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 55 30 C 290 30, 405 68, 665 68" fill="none" stroke="#0F2942" stroke-width="3"/>
+      <path d="M 55 60 C 290 60, 405 83, 665 83" fill="none" stroke="#0284C7" stroke-width="2"/>
+      <path d="M 55 90 C 290 90, 405 98, 665 98" fill="none" stroke="#0284C7" stroke-width="2"/>
+      <path d="M 55 120 C 290 120, 405 113, 665 113" fill="none" stroke="#0284C7" stroke-width="2"/>
+      <path d="M 55 150 C 290 150, 405 128, 665 128" fill="none" stroke="#0284C7" stroke-width="2"/>
+      <path d="M 55 180 C 290 180, 405 143, 665 143" fill="none" stroke="#0F2942" stroke-width="3"/>
+      <g stroke="#7C3AED" stroke-dasharray="6,4" stroke-width="2" fill="none">
+        <path d="M 120 30 Q 124 105 120 180"/><path d="M 205 32 Q 214 105 205 178"/>
+        <path d="M 290 40 Q 305 105 290 170"/><path d="M 370 50 Q 382 105 370 160"/>
+        <path d="M 445 60 Q 450 105 445 150"/><path d="M 520 66 L 520 144"/>
+        <path d="M 595 68 L 595 143"/>
+      </g>
+      <rect x="299" y="88" width="10" height="10" fill="none" stroke="#DC2626" stroke-width="2"/>
+      <text x="315" y="85" font-size="11" font-weight="bold" fill="#DC2626">90&deg;</text>
+      <text x="190" y="200" font-size="11" font-weight="bold" fill="#0284C7" text-anchor="middle">Streamlines (&psi; = C)</text>
+      <text x="520" y="200" font-size="11" font-weight="bold" fill="#7C3AED" text-anchor="middle">Equipotential Lines (&phi; = C)</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 4. INTERACTIVE VENTURI SIMULATOR -->
+<section id="simulator" class="panel">
+  <h2>4. Interactive Venturi Flow Pattern Simulator</h2>
+  <p class="subtitle">Adjust inlet velocity V<sub>1</sub> and throat ratio d<sub>2</sub>/d<sub>1</sub> to visualize continuity acceleration and static pressure drop (P<sub>2</sub> &lt; P<sub>1</sub>).</p>
+  <div class="card">
+    <canvas id="vSim" width="760" height="210"></canvas>
+    <div class="grid-2 sim-controls">
+      <div class="field">
+        <label>Inlet Velocity V<sub>1</sub>: <span id="v1Lbl">2.00 m/s</span></label>
+        <input type="range" id="v1Slider" min="0.5" max="4.5" step="0.1" value="2.0">
+      </div>
+      <div class="field">
+        <label>Throat Ratio d<sub>2</sub>/d<sub>1</sub>: <span id="rLbl">0.50</span></label>
+        <input type="range" id="rSlider" min="0.35" max="0.80" step="0.01" value="0.50">
+      </div>
+    </div>
+    <div><b>Inlet Static Pressure P<sub>1</sub>:</b> <span id="p1Txt">180.0 kPa</span></div>
+    <div class="bar-track"><div id="p1Bar" class="bar-fill" style="width:90%;background:#0369A1;"></div></div>
+    <div><b>Throat Static Pressure P<sub>2</sub>:</b> <span id="p2Txt">150.0 kPa</span></div>
+    <div class="bar-track"><div id="p2Bar" class="bar-fill" style="width:75%;background:#E11D48;"></div></div>
+    <div class="metrics">
+      <div class="metric hl"><div class="ml">Throat Velocity V<sub>2</sub></div><div class="mv" id="v2Out">8.00 m/s</div></div>
+      <div class="metric"><div class="ml">Pressure Drop &Delta;P</div><div class="mv" id="dpOut">30.0 kPa</div></div>
+      <div class="metric"><div class="ml">Area Ratio A<sub>1</sub>/A<sub>2</sub></div><div class="mv" id="arOut">4.00</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. DERIVATIONS & SOLVED NUMERICALS -->
+<section id="derivations" class="panel">
+  <h2>5. Step-by-Step Derivations &amp; Solved Numericals</h2>
+  <div class="card">
+    <h3>Derivation 1: 3D Continuity Equation (Cartesian)</h3>
+    <div class="step"><b>Net mass outflow rate across box dx&middot;dy&middot;dz</b><pre>m_dot_out - m_dot_in = [d(ru)/dx + d(rv)/dy + d(rw)/dz] dx dy dz</pre></div>
+    <div class="step"><b>Rate of accumulation + outflow = 0</b><pre>dr/dt + d(ru)/dx + d(rv)/dy + d(rw)/dz = 0</pre></div>
+    <div class="eq">Incompressible (&rho; = constant): &part;u/&part;x + &part;v/&part;y + &part;w/&part;z = 0</div>
+  </div>
+  <div class="card">
+    <h3>Derivation 2: Euler's &rarr; Bernoulli's Equation</h3>
+    <div class="step"><b>Force balance along streamline element (dA, ds, inclination &theta;)</b><pre>p&middot;dA - [p + (dp/ds)ds]&middot;dA - (rho&middot;g&middot;dA&middot;ds)cos(theta) = (rho&middot;dA&middot;ds)&middot;V(dV/ds)</pre></div>
+    <div class="step"><b>Divide by &rho;&middot;dA&middot;ds and substitute cos&theta; = dz/ds</b><pre>dp/rho + V&middot;dV + g&middot;dz = 0   (Euler's Equation)</pre></div>
+    <div class="eq">Integrate: p/(&rho;g) + V&sup2;/(2g) + z = Constant  [m of fluid]</div>
+  </div>
+  <div class="card">
+    <h3>Numerical 1: 3D Velocity &amp; Acceleration Field</h3>
+    <p>Given V = (2x+3y)i&#770; + (&minus;2y+z)j&#770; + (t&sup2;+4x)k&#770; at P(1,2,1), t=2 s.</p>
+    <div class="step"><b>Solution</b><pre>u=8, v=-3, w=8 m/s  =&gt; |V| = sqrt(137) = 11.71 m/s
+a_local = 0i + 0j + 2t k = 4k m/s^2
+a_cx = 8(2)+(-3)(3)+0 = 7;  a_cy = 0+(-3)(-2)+8(1) = 14;  a_cz = 8(4)+0 = 32 m/s^2</pre></div>
+    <div class="ans">a = 7i&#770; + 14j&#770; + 36k&#770; m/s&sup2; &nbsp;|&nbsp; |a| = 39.26 m/s&sup2;</div>
+  </div>
+  <div class="card">
+    <h3>Numerical 2: Velocity Potential &amp; Stream Function</h3>
+    <p>Given &phi; = 3(x&sup2; &minus; y&sup2;), verify Laplace, find &psi;, velocity at (2,3), and orthogonality.</p>
+    <div class="step"><b>Solution</b><pre>d2phi/dx2 + d2phi/dy2 = 6 - 6 = 0 (Valid irrotational flow)
+u = -dphi/dx = -6x,   v = -dphi/dy = 6y
+dpsi/dy = -u = 6x  =&gt; psi = 6xy + f(x);  dpsi/dx = 6y = v  =&gt; psi = 6xy
+At (2,3): u=-12, v=18 =&gt; |V| = sqrt(468) = 21.63 m/s;  m1*m2 = (x/y)(-y/x) = -1</pre></div>
+    <div class="ans">&psi; = 6xy &nbsp;|&nbsp; |V(2,3)| = 21.63 m/s &nbsp;|&nbsp; Orthogonal (m<sub>1</sub>m<sub>2</sub> = &minus;1)</div>
+  </div>
+  <div class="card">
+    <h3>Numerical 3: Horizontal Venturimeter with Mercury Manometer</h3>
+    <p>d<sub>1</sub>=200 mm, d<sub>2</sub>=100 mm, x=250 mm (Hg), C<sub>d</sub>=0.98, S<sub>m</sub>=13.6.</p>
+    <div class="step"><b>Solution</b><pre>a1=0.031416 m^2, a2=0.007854 m^2
+h = 0.25(13.6 - 1) = 3.15 m of water
+Qth = [a1*a2/sqrt(a1^2-a2^2)]*sqrt(2*9.81*3.15) = 0.06377 m^3/s</pre></div>
+    <div class="ans">Q<sub>act</sub> = 0.98 &times; 0.06377 = 0.06249 m&sup3;/s = 62.49 L/s</div>
+  </div>
+  <div class="card">
+    <h3>Numerical 4: Force on 45&deg; Reducing Horizontal Pipe Bend</h3>
+    <p>Q=0.10 m&sup3;/s, d<sub>1</sub>=300 mm, d<sub>2</sub>=150 mm, p<sub>1</sub>=200 kPa, &theta;=45&deg;.</p>
+    <div class="step"><b>Solution</b><pre>V1=1.4147 m/s, V2=5.6588 m/s
+p2 = 200000 + 500(1.4147^2 - 5.6588^2) = 184.99 kPa
+Fx = 100(1.4147 - 4.0014) + 14137.2 - 2311.5 = 11567.0 N
+Fy = -(400.14 + 2311.5) = -2711.6 N</pre></div>
+    <div class="ans">F<sub>R</sub> = 11.88 kN at &alpha; = 13.19&deg; below +x axis</div>
+  </div>
+</section>
+
+<!-- 6. INTERACTIVE CALCULATORS -->
+<section id="calculators" class="panel">
+  <h2>6. Interactive Unit 2 Calculators</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Venturimeter / Orifice Meter Calculator</h3>
+      <div class="field"><label>Inlet d<sub>1</sub> (mm)</label><input id="c_d1" type="number" value="200"></div>
+      <div class="field"><label>Throat/Orifice d<sub>2</sub> (mm)</label><input id="c_d2" type="number" value="100"></div>
+      <div class="field"><label>Manometer Deflection x (mm)</label><input id="c_x" type="number" value="250"></div>
+      <div class="field"><label>Manometer SG (S<sub>m</sub>)</label><input id="c_sm" type="number" step="0.1" value="13.6"></div>
+      <div class="field"><label>Fluid SG (S)</label><input id="c_s" type="number" step="0.1" value="1.0"></div>
+      <div class="field"><label>Discharge Coeff. C<sub>d</sub></label><input id="c_cd" type="number" step="0.01" value="0.98"></div>
+      <div class="metrics">
+        <div class="metric"><div class="ml">Head h</div><div class="mv" id="o_h">3.150 m</div></div>
+        <div class="metric"><div class="ml">Q<sub>th</sub></div><div class="mv" id="o_qth">0.0638</div></div>
+        <div class="metric hl"><div class="ml">Q<sub>act</sub> (L/s)</div><div class="mv" id="o_qact">62.49 L/s</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Pipe Bend Force Calculator</h3>
+      <div class="field"><label>Discharge Q (m&sup3;/s)</label><input id="b_q" type="number" step="0.01" value="0.10"></div>
+      <div class="field"><label>Inlet d<sub>1</sub> (mm)</label><input id="b_d1" type="number" value="300"></div>
+      <div class="field"><label>Outlet d<sub>2</sub> (mm)</label><input id="b_d2" type="number" value="150"></div>
+      <div class="field"><label>Inlet Pressure P<sub>1</sub> (kPa)</label><input id="b_p1" type="number" value="200"></div>
+      <div class="field"><label>Bend Angle &theta; (deg)</label><input id="b_th" type="number" value="45"></div>
+      <div class="metrics">
+        <div class="metric"><div class="ml">P<sub>2</sub> (Bernoulli)</div><div class="mv" id="ob_p2">184.99 kPa</div></div>
+        <div class="metric"><div class="ml">F<sub>x</sub> / F<sub>y</sub> (kN)</div><div class="mv" id="ob_fxy">11.57 / -2.71</div></div>
+        <div class="metric hl"><div class="ml">F<sub>R</sub> &amp; &alpha;</div><div class="mv" id="ob_fr">11.88 kN @ 13.2&deg;</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PRACTICAL & ACTIVITY -->
+<section id="practical" class="panel">
+  <h2>7. Practical Manual &amp; Bernoulli Applications</h2>
+  <div class="card">
+    <h3>Lab: Determination of C<sub>d</sub> of a Venturimeter</h3>
+    <p><b>Aim:</b> Calibrate a Venturimeter (d<sub>1</sub>=50 mm, d<sub>2</sub>=25 mm, tank A=0.15 m&sup2;) and determine C<sub>d</sub>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>S.No</th><th>x (cm)</th><th>h (m)</th><th>Rise R (cm)</th><th>Time t (s)</th><th>Q<sub>th</sub> (L/s)</th><th>Q<sub>act</sub> (L/s)</th><th>C<sub>d</sub></th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>4.0</td><td>0.504</td><td>10.0</td><td>9.7</td><td>1.594</td><td>1.546</td><td><b>0.970</b></td></tr>
+        <tr><td>2</td><td>8.0</td><td>1.008</td><td>10.0</td><td>6.8</td><td>2.255</td><td>2.206</td><td><b>0.978</b></td></tr>
+        <tr><td>3</td><td>12.0</td><td>1.512</td><td>10.0</td><td>5.6</td><td>2.761</td><td>2.679</td><td><b>0.970</b></td></tr>
+        <tr><td>4</td><td>16.0</td><td>2.016</td><td>10.0</td><td>4.8</td><td>3.189</td><td>3.125</td><td><b>0.980</b></td></tr>
+        <tr><td>5</td><td>20.0</td><td>2.520</td><td>10.0</td><td>4.3</td><td>3.565</td><td>3.488</td><td><b>0.978</b></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Mean C<sub>d</sub> = 0.975.</b> Key viva Qs: divergent cone is gentler (5&deg;&ndash;7&deg;) to prevent separation; C<sub>d</sub> &lt; 1 due to friction; mercury keeps deflection compact; bleed air pockets before reading; C<sub>d</sub> is independent of inclination.</p>
+  </div>
+  <div class="card">
+    <h3>Activity: Bernoulli Applications</h3>
+    <ul>
+      <li><b>Aircraft Wing (Aerofoil):</b> Faster airflow over curved top camber drops pressure &rarr; net upward lift force.</li>
+      <li><b>Carburetor:</b> Venturi throat drops pressure below atmospheric &rarr; draws petrol from float chamber into intake air.</li>
+      <li><b>Atomizer / Sprayer:</b> High-speed air jet across dip tube siphons liquid up and shears it into fine mist.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. EXAM QUESTION BANK -->
+<section id="exambank" class="panel">
+  <h2>8. Exam Question Bank &amp; GATE/ESE MCQs</h2>
+  <div class="card">
+    <h3>Key 2-Mark Quick Q&amp;As (15)</h3>
+    <ol style="padding-left:18px;font-size:12.5px;">
+      <li><b>Steady vs. unsteady:</b> &part;V/&part;t = 0 vs. &part;V/&part;t &ne; 0.</li>
+      <li><b>Uniform vs. non-uniform:</b> &part;V/&part;s = 0 vs. &part;V/&part;s &ne; 0.</li>
+      <li><b>Local vs. convective acc.:</b> Time variation vs. spatial velocity variation.</li>
+      <li><b>Streamline:</b> Curve tangent to V; no fluid crosses it; never intersect.</li>
+      <li><b>Coincidence condition:</b> Streamline = Pathline = Streakline in steady flow.</li>
+      <li><b>3D Streamline eq.:</b> dx/u = dy/v = dz/w.</li>
+      <li><b>Significance of &psi;:</b> Constant on streamline; |&psi;<sub>2</sub>&minus;&psi;<sub>1</sub>| = discharge per unit depth.</li>
+      <li><b>Existence of &phi;:</b> Only for irrotational flow (&nabla;&times;V = 0).</li>
+      <li><b>Cauchy-Riemann:</b> &part;&phi;/&part;x = &part;&psi;/&part;y and &part;&phi;/&part;y = &minus;&part;&psi;/&part;x.</li>
+      <li><b>Flow net:</b> Orthogonal mesh of &psi; and &phi; lines (seepage &amp; duct design).</li>
+      <li><b>Bernoulli assumptions:</b> Ideal, steady, incompressible, irrotational, gravity+pressure only.</li>
+      <li><b>Vena contracta:</b> Minimum jet area &approx; d<sub>0</sub>/2 downstream of orifice.</li>
+      <li><b>Low orifice C<sub>d</sub>:</b> Sudden contraction eddies &amp; high head loss (~0.62 vs 0.98).</li>
+      <li><b>Pitot tube:</b> Measures local point velocity using stagnation head rise.</li>
+      <li><b>Impulse-Momentum:</b> F&middot;dt = d(mV) &rArr; F = &rho;Q(V<sub>2</sub> &minus; V<sub>1</sub>).</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Interactive GATE/ESE MCQs (Click option to reveal)</h3>
+    <div id="mcqContainer"></div>
+  </div>
+</section>
+</main>
+
+<script>
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Venturi Canvas Simulator
+const canvas = document.getElementById('vSim');
+const ctx = canvas.getContext('2d');
+const v1Slider = document.getElementById('v1Slider');
+const rSlider = document.getElementById('rSlider');
+const particles = [];
+[-0.7,-0.38,-0.1,0.18,0.46,0.72].forEach((lane,r) => {
+  for(let i=0;i<8;i++) particles.push({u:(i/8 + (r%2)*0.06)%1, lane});
+});
+function halfH(u, dr){
+  if(u<0.15) return 1;
+  if(u<0.32){const t=(u-0.15)/0.17; return 1+(dr-1)*(0.5-0.5*Math.cos(Math.PI*t));}
+  if(u<0.42) return dr;
+  if(u<0.82){const t=(u-0.42)/0.40; return dr+(1-dr)*(0.5-0.5*Math.cos(Math.PI*t));}
+  return 1;
+}
+function updateSimUI(){
+  const v1 = parseFloat(v1Slider.value), dr = parseFloat(rSlider.value);
+  const ar = 1/(dr*dr), v2 = v1*ar, dp = 0.5*(v2*v2 - v1*v1), p2 = 180 - dp;
+  document.getElementById('v1Lbl').textContent = v1.toFixed(2)+' m/s';
+  document.getElementById('rLbl').textContent = dr.toFixed(2);
+  document.getElementById('v2Out').textContent = v2.toFixed(2)+' m/s';
+  document.getElementById('dpOut').textContent = dp.toFixed(1)+' kPa';
+  document.getElementById('arOut').textContent = ar.toFixed(2);
+  document.getElementById('p2Txt').textContent = p2.toFixed(1)+' kPa';
+  document.getElementById('p2Bar').style.width = Math.max(2, Math.min(100, p2/2))+'%';
+}
+v1Slider.oninput = rSlider.oninput = updateSimUI;
+updateSimUI();
+let lastT = performance.now();
+function drawSim(now){
+  const dt = Math.min(0.05, (now-lastT)/1000); lastT = now;
+  const v1 = parseFloat(v1Slider.value), dr = parseFloat(rSlider.value);
+  const w = canvas.width, h = canvas.height, cy = h/2, mh = h*0.36;
+  ctx.clearRect(0,0,w,h);
+  ctx.beginPath();
+  for(let i=0;i<=60;i++){const u=i/60;const y=cy-mh*halfH(u,dr);i?ctx.lineTo(u*w,y):ctx.moveTo(u*w,y);}
+  for(let i=60;i>=0;i--){const u=i/60;ctx.lineTo(u*w,cy+mh*halfH(u,dr));}
+  ctx.closePath(); ctx.fillStyle='#E0F2FE'; ctx.fill(); ctx.strokeStyle='#0F2942'; ctx.lineWidth=3; ctx.stroke();
+  particles.forEach(p=>{
+    const lr = halfH(p.u, dr);
+    p.u = (p.u + v1*0.11*(1/(lr*lr))*dt)%1;
+    const x = p.u*w, y = cy + p.lane*mh*lr;
+    const fast = lr < 0.7;
+    ctx.fillStyle = fast ? '#059669' : '#0284C7';
+    ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI*2); ctx.fill();
+  });
+  requestAnimationFrame(drawSim);
+}
+requestAnimationFrame(drawSim);
+
+// Calculators
+function calcMeter(){
+  const d1=+c_d1.value/1000, d2=+c_d2.value/1000, x=+c_x.value/1000, sm=+c_sm.value, s=+c_s.value, cd=+c_cd.value;
+  if(d2>=d1||d1<=0||d2<=0||x<=0||s<=0) return;
+  const h = sm>s ? x*(sm/s-1) : x*(1-sm/s);
+  const a1=Math.PI*d1*d1/4, a2=Math.PI*d2*d2/4;
+  const qth=(a1*a2/Math.sqrt(a1*a1-a2*a2))*Math.sqrt(2*9.81*h), qact=cd*qth;
+  o_h.textContent=h.toFixed(3)+' m'; o_qth.textContent=qth.toFixed(4); o_qact.textContent=(qact*1000).toFixed(2)+' L/s';
+}
+['c_d1','c_d2','c_x','c_sm','c_s','c_cd'].forEach(id=>document.getElementById(id).oninput=calcMeter);
+function calcBend(){
+  const q=+b_q.value, d1=+b_d1.value/1000, d2=+b_d2.value/1000, p1=+b_p1.value*1000, th=(+b_th.value)*Math.PI/180;
+  if(q<=0||d1<=0||d2<=0) return;
+  const a1=Math.PI*d1*d1/4, a2=Math.PI*d2*d2/4, v1=q/a1, v2=q/a2;
+  const p2=p1+500*(v1*v1-v2*v2);
+  const fx=1000*q*(v1-v2*Math.cos(th))+p1*a1-p2*a2*Math.cos(th);
+  const fy=-(1000*q*v2+p2*a2)*Math.sin(th);
+  const fr=Math.sqrt(fx*fx+fy*fy), al=Math.atan2(Math.abs(fy),Math.abs(fx))*180/Math.PI;
+  ob_p2.textContent=(p2/1000).toFixed(2)+' kPa';
+  ob_fxy.textContent=(fx/1000).toFixed(2)+' / '+(fy/1000).toFixed(2);
+  ob_fr.textContent=(fr/1000).toFixed(2)+' kN @ '+al.toFixed(1)+'\u00b0';
+}
+['b_q','b_d1','b_d2','b_p1','b_th'].forEach(id=>document.getElementById(id).oninput=calcBend);
+
+// MCQs
+const mcqs=[
+  {q:"1. Steady non-uniform flow in a converging nozzle has:",o:["Only local acc.","Only convective acc.","Both","Zero acc."],c:1,e:"Steady => dV/dt=0; non-uniform => convective acceleration exists."},
+  {q:"2. Velocity potential &phi; exists only for:",o:["Any 2D flow","Rotational flow","Irrotational flow","Turbulent flow"],c:2,e:"Requires curl(V) = 0 (irrotational flow)."},
+  {q:"3. If &psi;=2xy, discharge between (1,1) and (2,3) is:",o:["2 m&sup2;/s","6 m&sup2;/s","10 m&sup2;/s","12 m&sup2;/s"],c:2,e:"q = |2(2)(3) - 2(1)(1)| = |12 - 2| = 10 m^2/s."},
+  {q:"4. Divergent cone angle (5&deg;&ndash;7&deg;) in Venturimeter prevents:",o:["High velocity","Flow separation &amp; eddy loss","Large length","High pressure"],c:1,e:"Gentle deceleration avoids boundary layer separation."},
+  {q:"5. Which device measures local point velocity?",o:["Venturimeter","Orifice meter","Rotameter","Pitot tube"],c:3,e:"Pitot tube converts local kinetic head into stagnation head rise."},
+  {q:"6. Bernoulli head terms represent energy per unit:",o:["Volume","Mass","Weight","Time"],c:2,e:"Units are N*m/N = m (energy per unit weight)."},
+  {q:"7. For u=3x&sup2;&minus;y&sup2; (incomp. 2D), v equals:",o:["&minus;6xy+f(x)","6xy+f(y)","&minus;3x&sup2;+f(x)","&minus;6y+f(x)"],c:0,e:"dv/dy = -du/dx = -6x => v = -6xy + f(x)."},
+  {q:"8. Inverted manometer (S<sub>m</sub>&lt;S) differential head h is:",o:["x(S<sub>m</sub>/S&minus;1)","x(1&minus;S<sub>m</sub>/S)","x(S/S<sub>m</sub>+1)","x&middot;S<sub>m</sub>/S"],c:1,e:"Keeps differential head h positive when Sm < S."}
+];
+const mc = document.getElementById('mcqContainer');
+mcqs.forEach((m,qi)=>{
+  const div = document.createElement('div');
+  div.style.marginBottom='12px';
+  div.innerHTML=`<p><b>${m.q}</b></p>`+m.o.map((opt,oi)=>`<button class="mcq-opt" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65+oi)}. ${opt}</button>`).join('')+`<div class="mcq-exp" id="exp${qi}">${m.e}</div>`;
+  mc.appendChild(div);
+});
+mc.addEventListener('click',e=>{
+  if(!e.target.classList.contains('mcq-opt'))return;
+  const qi=+e.target.dataset.q, oi=+e.target.dataset.o, m=mcqs[qi];
+  mc.querySelectorAll(`[data-q="${qi}"]`).forEach((b,idx)=>{
+    if(idx===m.c) b.classList.add('right');
+    else if(idx===oi) b.classList.add('wrong');
+  });
+  document.getElementById('exp'+qi).classList.add('show');
+});
+</script>
+</body>
+</html>
